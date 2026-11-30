@@ -1,17 +1,17 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using VulsManager.Models; // Asegúrate de que este using esté presente
+using VulsManager.Models;
 
-// Registra el tipo raíz y todas sus dependencias directas que el generador necesite conocer.
 [JsonSerializable(typeof(ScanResult))]
-[JsonSerializable(typeof(List<ScanResult>))] // Útil si también manejas listas
+[JsonSerializable(typeof(List<ScanResult>))]
 [JsonSourceGenerationOptions(
+    UseStringEnumConverter = true,
     PropertyNameCaseInsensitive = false,
     AllowTrailingCommas = true,
     ReadCommentHandling = JsonCommentHandling.Skip,
     NumberHandling = JsonNumberHandling.AllowReadingFromString,
-    UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow, // <-- Tu opción estricta
+    UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
     WriteIndented = true,
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
 )]
-internal partial class ScanResultJsonContext : JsonSerializerContext { }
+internal partial class AppJsonContext : JsonSerializerContext { }
