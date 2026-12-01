@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:VulsManager.NativeUI.ViewModels"
+             x:Class="VulsManager.NativeUI.Views.Report.OSSummaryView"
+             x:DataType="vm:ReportViewModel">
+    <Border Background="{DynamicResource ReportSurfaceBrush}"
+            BorderBrush="{DynamicResource ReportBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="8"
+            Padding="20">
+        <StackPanel Spacing="16">
+            <TextBlock FontSize="18" FontWeight="SemiBold" Text="Sistema operativo" />
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="12">
+                <TextBlock Foreground="{DynamicResource ReportMutedTextBrush}" Text="Familia" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                    <TextBlock FontFamily="monospace" Text="{Binding Report.Family}" />
+                    <TextBlock Foreground="{DynamicResource ReportSubtleTextBrush}" Text="·" />
+                    <TextBlock Text="{Binding Report.Release}" />
+                </StackPanel>
+
+                <TextBlock Grid.Row="1" Foreground="{DynamicResource ReportMutedTextBrush}" Text="Kernel" />
+                <TextBlock Grid.Row="1" Grid.Column="1"
+                           FontFamily="monospace"
+                           Text="{Binding Report.RunningKernel.Release}" />
+
+                <TextBlock Grid.Row="2" Foreground="{DynamicResource ReportMutedTextBrush}" Text="Plataforma en nube" />
+                <TextBlock Grid.Row="2" Grid.Column="1"
+                           Text="{Binding PlatformLabel}" />
+            </Grid>
+            <Border IsVisible="{Binding Report.RunningKernel.RebootRequired}"
+                    Background="{DynamicResource ReportWarningBackgroundBrush}"
+                    BorderBrush="{DynamicResource ReportWarningBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="12">
+                <TextBlock Foreground="{DynamicResource ReportWarningForegroundBrush}" Text="El kernel necesita reinicio" />
+            </Border>
+        </StackPanel>
+    </Border>
+</UserControl>

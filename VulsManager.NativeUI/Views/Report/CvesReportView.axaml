@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:VulsManager.NativeUI.ViewModels"
+             x:Class="VulsManager.NativeUI.Views.Report.CvesReportView"
+             x:DataType="vm:ReportViewModel">
+    <Border Background="{DynamicResource ReportSurfaceBrush}"
+            BorderBrush="{DynamicResource ReportBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="8"
+            Padding="20">
+        <StackPanel Spacing="16">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock FontSize="18" FontWeight="SemiBold" Text="CVEs encontrados" />
+                <TextBlock VerticalAlignment="Center"
+                           Foreground="{DynamicResource ReportMutedTextBrush}"
+                           Text="{Binding CveCountLabel}" />
+            </StackPanel>
+            <TextBlock Foreground="{DynamicResource ReportMutedTextBrush}"
+                       FontSize="12"
+                       Text="Las vulnerabilidades se muestran en el orden del archivo, sin agrupar por severidad." />
+            <TextBlock IsVisible="{Binding HasNoCves}"
+                       FontStyle="Italic"
+                       Foreground="{DynamicResource ReportMutedTextBrush}"
+                       Text="No se encontraron CVEs en este equipo" />
+            <ItemsControl ItemsSource="{Binding Cves}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CveReportItemViewModel">
+                        <Border BorderBrush="{DynamicResource ReportBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="16"
+                                Margin="0,0,0,12">
+                            <StackPanel Spacing="12">
+                                <TextBlock FontFamily="monospace"
+                                           FontSize="16"
+                                           FontWeight="SemiBold"
+                                           Text="{Binding Id}" />
+                                <TextBlock IsVisible="{Binding HasNoAffectedPackages}"
+                                           FontStyle="Italic"
+                                           Foreground="{DynamicResource ReportMutedTextBrush}"
+                                           Text="No hay paquetes afectados disponibles" />
+                                <ItemsControl ItemsSource="{Binding AffectedPackages}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:AffectedPackageViewModel">
+                                            <Border Background="{DynamicResource ReportRaisedSurfaceBrush}"
+                                                    BorderBrush="{DynamicResource ReportListBorderBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="4"
+                                                    Padding="10"
+                                                    Margin="0,0,0,8">
+                                                <Grid ColumnDefinitions="2*,*,*,*" RowDefinitions="Auto,Auto">
+                                                    <TextBlock Foreground="{DynamicResource ReportMutedTextBrush}" FontSize="11" Text="Nombre" />
+                                                    <TextBlock Grid.Column="1" Foreground="{DynamicResource ReportMutedTextBrush}" FontSize="11" Text="Parcheado" />
+                                                    <TextBlock Grid.Column="2" Foreground="{DynamicResource ReportMutedTextBrush}" FontSize="11" Text="Estado del parche" />
+                                                    <TextBlock Grid.Column="3" Foreground="{DynamicResource ReportMutedTextBrush}" FontSize="11" Text="Arreglado en" />
+                                                    <TextBlock Grid.Row="1" FontFamily="monospace" Text="{Binding Name}" />
+                                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Fixed}" />
+                                                    <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding FixState}" />
+                                                    <TextBlock Grid.Row="1" Grid.Column="3" FontFamily="monospace" Text="{Binding FixedIn}" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </Border>
+</UserControl>

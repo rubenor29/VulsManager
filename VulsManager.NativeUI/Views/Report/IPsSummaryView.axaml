@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:VulsManager.NativeUI.ViewModels"
+             x:Class="VulsManager.NativeUI.Views.Report.IPsSummaryView"
+             x:DataType="vm:ReportViewModel">
+    <Border Background="{DynamicResource ReportSurfaceBrush}"
+            BorderBrush="{DynamicResource ReportBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="8"
+            Padding="20">
+        <StackPanel Spacing="18">
+            <TextBlock FontSize="18" FontWeight="SemiBold" Text="Direcciones IP" />
+
+            <StackPanel Spacing="8">
+                <TextBlock FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource ReportMutedTextBrush}" Text="IPv4" />
+                <TextBlock IsVisible="{Binding HasNoIpv4}"
+                           FontStyle="Italic"
+                           Foreground="{DynamicResource ReportMutedTextBrush}"
+                           Text="No se encontraron direcciones IP" />
+                <ItemsControl ItemsSource="{Binding Report.Ipv4Addrs}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Border BorderBrush="{DynamicResource ReportListBorderBrush}" BorderThickness="0,0,0,1" Padding="8">
+                                <TextBlock FontFamily="monospace" Text="{Binding}" />
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource ReportMutedTextBrush}" Text="IPv6" />
+                <TextBlock IsVisible="{Binding HasNoIpv6}"
+                           FontStyle="Italic"
+                           Foreground="{DynamicResource ReportMutedTextBrush}"
+                           Text="No se encontraron direcciones IP" />
+                <ItemsControl ItemsSource="{Binding Report.Ipv6Addrs}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Border BorderBrush="{DynamicResource ReportListBorderBrush}" BorderThickness="0,0,0,1" Padding="8">
+                                <TextBlock FontFamily="monospace" TextWrapping="Wrap" Text="{Binding}" />
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

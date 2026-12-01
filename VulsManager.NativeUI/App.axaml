@@ -3,7 +3,47 @@
              x:Class="VulsManager.NativeUI.App"
              xmlns:local="using:VulsManager.NativeUI"
              RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="ReportPageBackgroundBrush" Color="#F3F4F6" />
+                    <SolidColorBrush x:Key="ReportSurfaceBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="ReportBorderBrush" Color="#D1D5DB" />
+                    <SolidColorBrush x:Key="ReportMutedTextBrush" Color="#6B7280" />
+                    <SolidColorBrush x:Key="ReportSubtleTextBrush" Color="#9CA3AF" />
+                    <SolidColorBrush x:Key="ReportListBorderBrush" Color="#E5E7EB" />
+                    <SolidColorBrush x:Key="ReportRaisedSurfaceBrush" Color="#F9FAFB" />
+                    <SolidColorBrush x:Key="ReportBadgeBackgroundBrush" Color="#DBEAFE" />
+                    <SolidColorBrush x:Key="ReportBadgeForegroundBrush" Color="#1D4ED8" />
+                    <SolidColorBrush x:Key="ReportErrorBackgroundBrush" Color="#FEF2F2" />
+                    <SolidColorBrush x:Key="ReportErrorBorderBrush" Color="#FCA5A5" />
+                    <SolidColorBrush x:Key="ReportErrorForegroundBrush" Color="#991B1B" />
+                    <SolidColorBrush x:Key="ReportWarningBackgroundBrush" Color="#FFFBEB" />
+                    <SolidColorBrush x:Key="ReportWarningBorderBrush" Color="#FCD34D" />
+                    <SolidColorBrush x:Key="ReportWarningForegroundBrush" Color="#92400E" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="ReportPageBackgroundBrush" Color="#111827" />
+                    <SolidColorBrush x:Key="ReportSurfaceBrush" Color="#1F2937" />
+                    <SolidColorBrush x:Key="ReportBorderBrush" Color="#374151" />
+                    <SolidColorBrush x:Key="ReportMutedTextBrush" Color="#D1D5DB" />
+                    <SolidColorBrush x:Key="ReportSubtleTextBrush" Color="#9CA3AF" />
+                    <SolidColorBrush x:Key="ReportListBorderBrush" Color="#4B5563" />
+                    <SolidColorBrush x:Key="ReportRaisedSurfaceBrush" Color="#111827" />
+                    <SolidColorBrush x:Key="ReportBadgeBackgroundBrush" Color="#1E3A8A" />
+                    <SolidColorBrush x:Key="ReportBadgeForegroundBrush" Color="#BFDBFE" />
+                    <SolidColorBrush x:Key="ReportErrorBackgroundBrush" Color="#450A0A" />
+                    <SolidColorBrush x:Key="ReportErrorBorderBrush" Color="#991B1B" />
+                    <SolidColorBrush x:Key="ReportErrorForegroundBrush" Color="#FECACA" />
+                    <SolidColorBrush x:Key="ReportWarningBackgroundBrush" Color="#451A03" />
+                    <SolidColorBrush x:Key="ReportWarningBorderBrush" Color="#92400E" />
+                    <SolidColorBrush x:Key="ReportWarningForegroundBrush" Color="#FDE68A" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
 
     <Application.DataTemplates>
         <local:ViewLocator />

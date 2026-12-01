@@ -1,22 +1,109 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:VulsManager.NativeUI.ViewModels"
+        xmlns:report="using:VulsManager.NativeUI.Views.Report"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="760"
         x:Class="VulsManager.NativeUI.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="VulsManager.NativeUI">
+        Title="Visor de reportes"
+        MinWidth="720"
+        MinHeight="560">
 
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainViewModel />
-    </Design.DataContext>
+    <DockPanel Background="{DynamicResource ReportPageBackgroundBrush}">
+        <report:ReportToolbarView DockPanel.Dock="Top" />
 
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+        <ScrollViewer>
+            <StackPanel MaxWidth="1040"
+                        HorizontalAlignment="Center"
+                        Spacing="20"
+                        Margin="24">
+                <Border IsVisible="{Binding HasNoReport}"
+                        Background="{DynamicResource ReportSurfaceBrush}"
+                        BorderBrush="{DynamicResource ReportBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="32"
+                        HorizontalAlignment="Stretch">
+                    <StackPanel HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="12"
+                                MaxWidth="520"
+                                Margin="0,48">
+                        <TextBlock HorizontalAlignment="Center" FontSize="48" Text="📊" />
+                        <TextBlock HorizontalAlignment="Center"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Text="No hay reporte cargado" />
+                        <TextBlock HorizontalAlignment="Center"
+                                   TextAlignment="Center"
+                                   TextWrapping="Wrap"
+                                   Foreground="{DynamicResource ReportMutedTextBrush}"
+                                   Text="Pulsa “Elegir archivo” para cargar un reporte de escaneo y visualizar el resumen del servidor, las IPs y los CVE detectados." />
+                    </StackPanel>
+                </Border>
 
+                <Border IsVisible="{Binding IsLoading}"
+                        Background="{DynamicResource ReportSurfaceBrush}"
+                        BorderBrush="{DynamicResource ReportBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="32">
+                    <StackPanel HorizontalAlignment="Center" Spacing="12">
+                        <ProgressBar IsIndeterminate="True" Width="220" />
+                        <TextBlock Foreground="{DynamicResource ReportMutedTextBrush}" Text="Procesando archivo…" />
+                    </StackPanel>
+                </Border>
+
+                <Border IsVisible="{Binding HasError}"
+                        Background="{DynamicResource ReportErrorBackgroundBrush}"
+                        BorderBrush="{DynamicResource ReportErrorBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="16">
+                    <TextBlock Foreground="{DynamicResource ReportErrorForegroundBrush}"
+                               Text="{Binding ErrorMessage}"
+                               TextWrapping="Wrap" />
+                </Border>
+
+                <Border IsVisible="{Binding HasEmptySelection}"
+                        Background="{DynamicResource ReportWarningBackgroundBrush}"
+                        BorderBrush="{DynamicResource ReportWarningBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="16">
+                    <TextBlock Foreground="{DynamicResource ReportWarningForegroundBrush}" Text="No se seleccionó ningún archivo." />
+                </Border>
+
+                <ContentControl Content="{Binding Report}">
+                    <ContentControl.ContentTemplate>
+                        <DataTemplate x:DataType="vm:ReportViewModel">
+                            <StackPanel Spacing="20">
+                                <StackPanel Spacing="6">
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <Border Background="{DynamicResource ReportBadgeBackgroundBrush}" CornerRadius="4" Padding="8,3">
+                                            <TextBlock Foreground="{DynamicResource ReportBadgeForegroundBrush}" FontSize="12" Text="REPORTE" />
+                                        </Border>
+                                        <TextBlock VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource ReportMutedTextBrush}"
+                                                   Text="{Binding FileName}" />
+                                    </StackPanel>
+                                    <TextBlock FontSize="28"
+                                               FontWeight="Bold"
+                                               TextWrapping="Wrap"
+                                               Text="{Binding ReportTitle}" />
+                                </StackPanel>
+
+                                <report:OSSummaryView />
+                                <report:IPsSummaryView />
+                                <report:CvesReportView />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ContentControl.ContentTemplate>
+                </ContentControl>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
 </Window>
