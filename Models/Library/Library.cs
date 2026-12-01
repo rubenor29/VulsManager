@@ -1,19 +1,6 @@
-namespace VulsManager.Models;
-
 using System.Text.Json.Serialization;
-using LangType = string;
 
-public class LibraryScanner
-{
-    [JsonPropertyName("Type")]
-    public LangType Type { get; set; } = string.Empty;
-
-    [JsonPropertyName("Libs")]
-    public List<Library> Libs { get; set; } = [];
-
-    [JsonPropertyName("path")]
-    public string? LockfilePath { get; set; }
-}
+namespace VulsManager.Models.Library;
 
 public class Library
 {

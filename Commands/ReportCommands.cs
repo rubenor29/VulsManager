@@ -1,10 +1,10 @@
 using Ryn.Ipc;
-using VulsManager.Models;
+using VulsManager.Models.ScanResults;
 using VulsManager.Serialization;
 
 namespace VulsManager.Commands;
 
-[RynJsonContext(typeof(ScanResultJsonContext))]
+[RynJsonContext(typeof(AppJsonContext))]
 public static class ReportCommands
 {
     [RynCommand("report.parseScan")]

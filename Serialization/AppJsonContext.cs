@@ -1,6 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using VulsManager.Models;
+using VulsManager.Models.ScanResults;
 
 [JsonSerializable(typeof(ScanResult))]
 [JsonSerializable(typeof(List<ScanResult>))]

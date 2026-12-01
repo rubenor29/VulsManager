@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace VulsManager.Models;
+namespace VulsManager.Models.Cwes;
 
 public class Cwe
 {

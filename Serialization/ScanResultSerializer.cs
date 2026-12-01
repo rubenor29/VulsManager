@@ -1,16 +1,16 @@
 using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
-using VulsManager.Models;
+using VulsManager.Models.ScanResults;
 
 namespace VulsManager.Serialization;
 
 public static class ScanResultSerializer
 {
-    private static readonly JsonTypeInfo<ScanResult> ScanResultTypeInfo = ScanResultJsonContext
+    private static readonly JsonTypeInfo<ScanResult> ScanResultTypeInfo = AppJsonContext
         .Default
         .ScanResult;
 
-    public static JsonSerializerOptions Options => ScanResultJsonContext.Default.Options;
+    public static JsonSerializerOptions Options => AppJsonContext.Default.Options;
 
     public static ScanResult Deserialize(string json) =>
         JsonSerializer.Deserialize(json, ScanResultTypeInfo)

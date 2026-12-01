@@ -1,14 +1,11 @@
 using System.Text.Json.Serialization;
 
-namespace VulsManager.Models;
-
-using CveContentType = string;
-using References = List<Reference>;
+namespace VulsManager.Models.CveContents;
 
 public class CveContent
 {
     [JsonPropertyName("type")]
-    public CveContentType Type { get; set; } = string.Empty;
+    public string Type { get; set; } = string.Empty;
 
     [JsonPropertyName("cveID")]
     public string CveId { get; set; } = string.Empty;
@@ -56,7 +53,7 @@ public class CveContent
     public List<Cpe>? Cpes { get; set; }
 
     [JsonPropertyName("references")]
-    public References? References { get; set; }
+    public List<Reference>? References { get; set; }
 
     [JsonPropertyName("cweIDs")]
     public List<string>? CweIds { get; set; }
@@ -69,40 +66,4 @@ public class CveContent
 
     [JsonPropertyName("optional")]
     public Dictionary<string, string>? Optional { get; set; }
-}
-
-public class Ssvc
-{
-    [JsonPropertyName("exploitation")]
-    public string? Exploitation { get; set; }
-
-    [JsonPropertyName("automatable")]
-    public string? Automatable { get; set; }
-
-    [JsonPropertyName("technical_impact")]
-    public string? TechnicalImpact { get; set; }
-}
-
-public class Cpe
-{
-    [JsonPropertyName("uri")]
-    public string Uri { get; set; } = string.Empty;
-
-    [JsonPropertyName("formattedString")]
-    public string FormattedString { get; set; } = string.Empty;
-}
-
-public class Reference
-{
-    [JsonPropertyName("link")]
-    public string? Link { get; set; }
-
-    [JsonPropertyName("source")]
-    public string? Source { get; set; }
-
-    [JsonPropertyName("refID")]
-    public string? RefId { get; set; }
-
-    [JsonPropertyName("tags")]
-    public List<string>? Tags { get; set; }
 }

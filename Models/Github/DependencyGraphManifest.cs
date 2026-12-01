@@ -1,6 +1,6 @@
-namespace VulsManager.Models;
-
 using System.Text.Json.Serialization;
+
+namespace VulsManager.Models.Github;
 
 public class DependencyGraphManifest
 {
@@ -15,16 +15,4 @@ public class DependencyGraphManifest
 
     [JsonPropertyName("dependencies")]
     public List<Dependency> Dependencies { get; set; } = [];
-}
-
-public class Dependency
-{
-    [JsonPropertyName("packageName")]
-    public string PackageName { get; set; } = string.Empty;
-
-    [JsonPropertyName("requirements")]
-    public string Requirements { get; set; } = string.Empty;
-
-    [JsonPropertyName("purl")]
-    public string Purl { get; set; } = string.Empty;
 }
