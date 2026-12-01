@@ -2,4 +2,6 @@
   <Project Path="VulsManager.Models/VulsManager.Models.csproj" />
   <Project Path="VulsManager.Serialization/VulsManager.Serialization.csproj" />
   <Project Path="VulsManager.WebViewUI/VulsManager.WebViewUI.csproj" />
+  <Project Path="VulsManager.NativeUI/VulsManager.NativeUI.csproj" />
+  <Project Path="VulsManager.Printer/VulsManager.Printer.csproj" />
 </Solution>
