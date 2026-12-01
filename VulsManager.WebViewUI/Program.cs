@@ -2,9 +2,9 @@ using Ryn.Core;
 using Ryn.Ipc;
 using Ryn.Plugins.Dialog;
 using Ryn.Plugins.FileSystem;
-using VulsManager.Commands;
+using VulsManager.WebViewUI.Commands;
 
-namespace VulsManager;
+namespace VulsManager.WebViewUI;
 
 public static class Program
 {

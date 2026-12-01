@@ -2,7 +2,7 @@ using Ryn.Ipc;
 using VulsManager.Models.ScanResults;
 using VulsManager.Serialization;
 
-namespace VulsManager.Commands;
+namespace VulsManager.WebViewUI.Commands;
 
 [RynJsonContext(typeof(AppJsonContext))]
 public static class ReportCommands

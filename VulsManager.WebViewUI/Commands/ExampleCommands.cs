@@ -1,7 +1,7 @@
 using System.Globalization;
 using Ryn.Ipc;
 
-namespace VulsManager.Commands;
+namespace VulsManager.WebViewUI.Commands;
 
 public static class ExampleCommands
 {

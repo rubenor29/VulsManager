@@ -14,4 +14,4 @@ using VulsManager.Models.ScanResults;
     WriteIndented = true,
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
 )]
-internal partial class AppJsonContext : JsonSerializerContext { }
+public partial class AppJsonContext : JsonSerializerContext { }
