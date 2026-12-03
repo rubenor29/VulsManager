@@ -4,4 +4,5 @@
   <Project Path="VulsManager.WebViewUI/VulsManager.WebViewUI.csproj" />
   <Project Path="VulsManager.NativeUI/VulsManager.NativeUI.csproj" />
   <Project Path="VulsManager.Printer/VulsManager.Printer.csproj" />
+  <Project Path="VulsManager.Services/VulsManager.Services.csproj" />
 </Solution>
