@@ -1,6 +1,7 @@
 using Ryn.Ipc;
 using VulsManager.Models.ScanResults;
 using VulsManager.Serialization;
+using VulsManager.Services;
 
 namespace VulsManager.WebViewUI.Commands;
 
@@ -8,23 +9,23 @@ namespace VulsManager.WebViewUI.Commands;
 public static class ReportCommands
 {
     [RynCommand("report.parseScan")]
-    public static ScanResult? ParseScan(string filePath)
+    public static ScanResultDTO? ParseScan(string filePath)
     {
-        Console.WriteLine(filePath);
-
+#pragma warning disable CS0168 // Variable is declared but never used
         try
         {
             var json = File.ReadAllText(filePath);
             if (json is null)
                 return null;
 
-            return ScanResultSerializer.Deserialize(json);
+            var result = ScanResultSerializer.Deserialize(json);
+            var sortedCves = CveOrganizer.SortVulnsBySeverity(result.ScannedCves);
+            return new ScanResultDTO(result, sortedCves);
         }
-        catch (Exception e)
+        catch (InvalidOperationException _)
         {
-            Console.Error.WriteLine(e.ToString());
+            return null;
         }
-
-        return null;
+#pragma warning restore CS0168 // Variable is declared but never used
     }
 }
