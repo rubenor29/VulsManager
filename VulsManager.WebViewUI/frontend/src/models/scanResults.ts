@@ -5,6 +5,11 @@ import type { Package, SrcPackage } from "./packages";
 import type { Config } from "./config";
 import type { VulnInfo } from "./vulnInfos";
 import type { WpPackage } from "./wordPress";
+import type { SortedCves } from "@/modules/cveModules";
+
+export interface ScanResultDTO extends ScanResult {
+  sortedCves: SortedCves;
+}
 
 export interface ScanResult {
   jsonVersion: number;

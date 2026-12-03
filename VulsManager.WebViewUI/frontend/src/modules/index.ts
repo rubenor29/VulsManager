@@ -1,1 +1,1 @@
-export { sortVulnsBySeverity } from "./cveModules.ts";
+export * from "./cveModules.ts";

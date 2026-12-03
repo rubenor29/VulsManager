@@ -8,3 +8,4 @@ export * from './packages';
 export * from './scanResults';
 export * from './vulnInfos';
 export * from './wordPress';
+export * from './valueObjects';

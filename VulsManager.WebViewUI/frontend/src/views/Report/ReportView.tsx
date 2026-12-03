@@ -1,4 +1,4 @@
-import type { ScanResult } from "@/models";
+import type { ScanResultDTO } from "@/models";
 import { useState } from "react";
 import { OSSummary } from "./OSSumary";
 import { IPsSummary } from "./IPsSummary";
@@ -9,8 +9,8 @@ type ViewState =
     | { mode: "path-not-found" }
     | { mode: "loading" }
     | { mode: "error-opening-dialog" }
-    | { mode: "error-parsing" }
-    | { mode: "file-found"; filePath: string; result: ScanResult };
+    | { mode: "error-parsing", message: string }
+    | { mode: "file-found"; filePath: string; result: ScanResultDTO };
 
 export function ReportView() {
     const [viewState, setViewState] = useState<ViewState>({ mode: "idle" });
@@ -29,14 +29,16 @@ export function ReportView() {
             setViewState({ mode: "loading" });
             const result = (await window.__ryn.invoke("report.parseScan", {
                 filePath,
-            })) as ScanResult | null;
+            })) as ScanResultDTO | null;
+
             if (result === null) {
-                setViewState({ mode: "error-parsing" });
+                setViewState({ mode: "error-parsing", message: "Error leyendo el archivo" });
                 return;
             }
 
             const filename = filePath.split(/[\\/]/).pop() as string;
             setViewState({ mode: "file-found", filePath: filename, result });
+
         } catch (e) {
             setViewState({ mode: "error-opening-dialog" });
             console.error(e);
@@ -145,7 +147,7 @@ export function ReportView() {
                                     {viewState.filePath}
                                 </span>
                             </div>
-                            <h1 className="text-3xl font-bold mt-2 break-words">
+                            <h1 className="text-3xl font-bold mt-2 wrap-break-word">
                                 Servidor: {viewState.result.serverName}
                             </h1>
                         </header>
@@ -157,7 +159,7 @@ export function ReportView() {
                             <IPsSummary result={viewState.result} />
                         </section>
                         <section aria-label="Reporte de CVE">
-                            <CveReport scannedCves={viewState.result.scannedCves} />
+                            <CveReport sortedCves={viewState.result.sortedCves} />
                         </section>
                     </article>
                 )}

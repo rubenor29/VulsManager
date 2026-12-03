@@ -1,7 +1,5 @@
-import type { VulnInfo } from "@/models";
-import { sortVulnsBySeverity } from "@/modules";
 import { CvesSummary } from "./CvesSummary";
-import type { Severity } from "@/modules/cveModules";
+import type { Severity, SortedCves } from "@/modules/cveModules";
 
 function formatString(value: string | null | undefined) {
     return value === null || value === undefined || value.trim() === "" ? "N/A" : value;
@@ -37,10 +35,9 @@ function BooleanBadge({ value, negate = false }: { value: boolean | null; negate
     return <span className="text-base-content/50">{label}</span>;
 }
 
-export function CveReport({ scannedCves }: { scannedCves: Record<string, VulnInfo> }) {
-    const cves = sortVulnsBySeverity(scannedCves);
-    const hasCves = cves.uncategorized.length + cves.categorized.length;
-
+export function CveReport({ sortedCves }: { sortedCves: SortedCves }) {
+    const cves = sortedCves;
+    const hasCves = cves.uncategorizedCve.length + cves.categorizedCve.length;
 
     return (
         <section aria-label="CVEs encontrados">
@@ -58,7 +55,7 @@ export function CveReport({ scannedCves }: { scannedCves: Record<string, VulnInf
 
                     {hasCves && (
                         <div className="space-y-4">
-                            {cves.categorized.map((c) => {
+                            {cves.categorizedCve.map((c) => {
                                 const sev = severityStyles(c.severity);
                                 return (
                                     <article
@@ -90,7 +87,15 @@ export function CveReport({ scannedCves }: { scannedCves: Record<string, VulnInf
                                             </div>
                                         </dl>
 
-                                        {c.vuln.affectedPackages !== null && (
+                                        {
+                                            c.description && <dl>
+                                                <p className="flex justify-between gap-2 border-b border-base-200 py-1">
+                                                    {c.description}
+                                                </p>
+                                            </dl>
+                                        }
+
+                                        {c.vuln.affectedPackages && (
                                             <div className="space-y-2">
                                                 <h4 className="text-xs font-semibold uppercase tracking-wider text-base-content/60">
                                                     Paquetes afectados
@@ -131,7 +136,7 @@ export function CveReport({ scannedCves }: { scannedCves: Record<string, VulnInf
                                     </article>
                                 );
                             })}
-                            {cves.uncategorized.map((c) => {
+                            {cves.uncategorizedCve.map((c) => {
                                 const sev = severityStyles();
                                 return (
                                     <article
@@ -149,7 +154,7 @@ export function CveReport({ scannedCves }: { scannedCves: Record<string, VulnInf
                                             </div>
                                         </header>
 
-                                        {c.vuln.affectedPackages !== null && (
+                                        {c.vuln.affectedPackages && (
                                             <div className="space-y-2">
                                                 <h4 className="text-xs font-semibold uppercase tracking-wider text-base-content/60">
                                                     Paquetes afectados

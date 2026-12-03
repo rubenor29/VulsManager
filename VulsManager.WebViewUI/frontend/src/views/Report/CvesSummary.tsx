@@ -35,22 +35,22 @@ function StatBlock({
 
 export function CvesSummary({ cves }: { cves: SortedCves }) {
     const cvesCount = {
-        critical: cves.categorized.filter(c => c.severity === "CRITICAL").length,
-        high: cves.categorized.filter(c => c.severity === "HIGH").length,
-        medium: cves.categorized.filter(c => c.severity === "MEDIUM").length,
-        low: cves.categorized.filter(c => c.severity === "LOW").length,
+        critical: cves.categorizedCve.filter(c => c.severity === "CRITICAL").length,
+        high: cves.categorizedCve.filter(c => c.severity === "HIGH").length,
+        medium: cves.categorizedCve.filter(c => c.severity === "MEDIUM").length,
+        low: cves.categorizedCve.filter(c => c.severity === "LOW").length,
     };
 
-    const nonCritical = cves.categorized.length - cvesCount.critical;
-    const uncategorized = cves.uncategorized.length;
-    const total = cves.categorized.length + uncategorized;
+    const nonCritical = cves.categorizedCve.length - cvesCount.critical;
+    const uncategorizedCve = cves.uncategorizedCve.length;
+    const total = cves.categorizedCve.length + uncategorizedCve;
 
     return (
         <section aria-label="Resumen de vulnerabilidades" className="space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <StatBlock tone="error" label="Críticas" value={cvesCount.critical} icon="🔴" />
                 <StatBlock tone="warning" label="No críticas" value={nonCritical} icon="🟡" />
-                <StatBlock tone="ghost" label="Sin clasificar" value={uncategorized} icon="⚪" />
+                <StatBlock tone="ghost" label="Sin clasificar" value={uncategorizedCve} icon="⚪" />
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs">
