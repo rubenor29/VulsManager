@@ -2,7 +2,9 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using VulsManager.Models.ScanResults;
 
-[JsonSerializable(typeof(ScanResult))]
+namespace VulsManager.Serialization;
+
+[JsonSerializable(typeof(ScanResultDTO))]
 [JsonSerializable(typeof(List<ScanResult>))]
 [JsonSourceGenerationOptions(
     UseStringEnumConverter = true,
