@@ -3,7 +3,6 @@ using VulsManager.Models.Cwes;
 
 namespace VulsManager.Models.ScanResults;
 
-
 public class CweDictEntry
 {
     [JsonPropertyName("en")]

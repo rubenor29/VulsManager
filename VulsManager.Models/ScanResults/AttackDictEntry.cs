@@ -13,3 +13,4 @@ public class AttackDictEntry
     [JsonPropertyName("platforms")]
     public List<string>? Platforms { get; set; }
 }
+

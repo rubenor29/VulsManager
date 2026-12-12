@@ -86,40 +86,40 @@ public record ScanResult
     public List<string> Warnings { get; set; } = [];
 
     [JsonPropertyName("scannedCves")]
-    public Dictionary<string, VulnInfo> ScannedCves { get; set; } = null!; // Pendiente: tipo VulnInfos
+    public Dictionary<string, VulnInfo> ScannedCves { get; set; } = null!;
 
     [JsonPropertyName("runningKernel")]
-    public Kernel RunningKernel { get; set; } = null!; // Pendiente: tipo Kernel
+    public Kernel RunningKernel { get; set; } = null!;
 
     [JsonPropertyName("packages")]
-    public Dictionary<string, Package> Packages { get; set; } = null!; // Pendiente: tipo Packages
+    public Dictionary<string, Package> Packages { get; set; } = null!;
 
     [JsonPropertyName("SrcPackages")]
-    public Dictionary<string, SrcPackage> SrcPackages { get; set; } = null!; // Pendiente: tipo SrcPackages
+    public Dictionary<string, SrcPackage> SrcPackages { get; set; } = null!;
 
     [JsonPropertyName("enabledDnfModules")]
     public List<string>? EnabledDnfModules { get; set; }
 
     [JsonPropertyName("WordPressPackages")]
-    public List<WpPackage> WordPressPackages { get; set; } = null!; // Pendiente: tipo WordPressPackages
+    public List<WpPackage> WordPressPackages { get; set; } = null!;
 
     [JsonPropertyName("gitHubManifests")]
-    public Dictionary<string, DependencyGraphManifest> GitHubManifests { get; set; } = null!; // Pendiente: tipo DependencyGraphManifests
+    public Dictionary<string, DependencyGraphManifest> GitHubManifests { get; set; } = null!;
 
     [JsonPropertyName("libraries")]
-    public List<LibraryScanner> LibraryScanners { get; set; } = null!; // Pendiente: tipo LibraryScanners
+    public List<LibraryScanner> LibraryScanners { get; set; } = null!;
 
     [JsonPropertyName("windowsKB")]
-    public WindowsKB? WindowsKB { get; set; } // Pendiente: tipo WindowsKB
+    public WindowsKB? WindowsKB { get; set; }
 
     [JsonPropertyName("cweDict")]
-    public Dictionary<string, CweDictEntry> CweDict { get; set; } = null!; // Pendiente: tipo CweDict
+    public Dictionary<string, CweDictEntry> CweDict { get; set; } = null!;
 
     [JsonPropertyName("capecDict")]
-    public Dictionary<string, CapecDictEntry> CapecDict { get; set; } = null!; // Pendiente: tipo CapecDict
+    public Dictionary<string, CapecDictEntry> CapecDict { get; set; } = null!;
 
     [JsonPropertyName("attackDict")]
-    public Dictionary<string, AttackDictEntry> AttackDict { get; set; } = null!; // Pendiente: tipo AttackDict
+    public Dictionary<string, AttackDictEntry> AttackDict { get; set; } = null!;
 
     [JsonPropertyName("Optional")]
     public Dictionary<string, object?>? Optional { get; set; }
@@ -127,53 +127,3 @@ public record ScanResult
     [JsonPropertyName("config")]
     public ScanResultConfig Config { get; set; } = null!;
 }
-
-public record ScanResultDTO : ScanResult
-{
-    [JsonPropertyName("sortedCves")]
-    public SortedCves SortedCves { get; set; } = null!;
-
-    public ScanResultDTO(ScanResult src, SortedCves sortedCves)
-    {
-        JsonVersion      = src.JsonVersion;
-        Lang             = src.Lang;
-        ServerUuid       = src.ServerUuid;
-        ServerName       = src.ServerName;
-        Family           = src.Family;
-        Release          = src.Release;
-        Container        = src.Container;
-        Platform         = src.Platform;
-        Ipv4Addrs        = src.Ipv4Addrs;
-        Ipv6Addrs        = src.Ipv6Addrs;
-        IpsIdentifiers   = src.IpsIdentifiers;
-        ScannedAt        = src.ScannedAt;
-        ScanMode         = src.ScanMode;
-        ScannedVersion   = src.ScannedVersion;
-        ScannedRevision  = src.ScannedRevision;
-        ScannedBy        = src.ScannedBy;
-        ScannedVia       = src.ScannedVia;
-        ScannedIpv4Addrs = src.ScannedIpv4Addrs;
-        ScannedIpv6Addrs = src.ScannedIpv6Addrs;
-        ReportedAt       = src.ReportedAt;
-        ReportedVersion  = src.ReportedVersion;
-        ReportedRevision = src.ReportedRevision;
-        ReportedBy       = src.ReportedBy;
-        Errors           = src.Errors;
-        Warnings         = src.Warnings;
-        ScannedCves      = src.ScannedCves;
-        RunningKernel    = src.RunningKernel;
-        Packages         = src.Packages;
-        SrcPackages      = src.SrcPackages;
-        EnabledDnfModules   = src.EnabledDnfModules;
-        WordPressPackages   = src.WordPressPackages;
-        GitHubManifests     = src.GitHubManifests;
-        LibraryScanners     = src.LibraryScanners;
-        WindowsKB           = src.WindowsKB;
-        CweDict             = src.CweDict;
-        CapecDict           = src.CapecDict;
-        AttackDict          = src.AttackDict;
-        Optional            = src.Optional;
-        Config              = src.Config;
-        SortedCves          = sortedCves;
-    }
-}   
